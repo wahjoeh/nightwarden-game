@@ -953,6 +953,9 @@ function toggleTranslate() {
 
 /* ---------- text to speech (listening questions) ---------- */
 function speak(text) {
+  // Kokoro clips first (audio/), browser voice for anything without a clip.
+  if (HAS_TTS) { try { speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
+  if (window.KVoice && KVoice.play(text, { gender: 'f', rate: 0.85 })) return;
   if (!HAS_TTS) return;
   try {
     speechSynthesis.cancel();
