@@ -4,8 +4,132 @@
     {
       "name": "night-warden",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8765"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765"
+      ],
       "port": 8765
+    },
+    {
+      "name": "night-detective",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8770",
+        "--directory",
+        "../Night Detective"
+      ],
+      "port": 8770
+    },
+    {
+      "name": "breaking-news",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8775",
+        "--directory",
+        "../Breaking News"
+      ],
+      "port": 8775
+    },
+    {
+      "name": "career-quest",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8780",
+        "--directory",
+        "../Career Quest"
+      ],
+      "port": 8780
+    },
+    {
+      "name": "debate-arena",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8785",
+        "--directory",
+        "../Debate Arena"
+      ],
+      "port": 8785
+    },
+    {
+      "name": "recipe-rush",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8790",
+        "--directory",
+        "../Recipe Rush"
+      ],
+      "port": 8790
+    },
+    {
+      "name": "throwback",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8795",
+        "--directory",
+        "../Throwback"
+      ],
+      "port": 8795
+    },
+    {
+      "name": "squad-chat",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8800",
+        "--directory",
+        "../Squad Chat"
+      ],
+      "port": 8800
+    },
+    {
+      "name": "if-deck",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8805",
+        "--directory",
+        "../If Deck"
+      ],
+      "port": 8805
+    },
+    {
+      "name": "pigeon-post",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8810",
+        "--directory",
+        "../Pigeon Post"
+      ],
+      "port": 8810
+    },
+    {
+      "name": "english-arcade",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8700",
+        "--directory",
+        "../Game Hub"
+      ],
+      "port": 8700
     }
   ]
 }

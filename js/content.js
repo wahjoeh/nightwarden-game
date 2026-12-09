@@ -194,53 +194,278 @@ const FLAVOR = [
 ];
 const REPEAT = ['I already told you, Warden:', 'Aku sudah bilang, Sipir:'];
 
-/* ---------- English challenges ---------- */
+/* ---------- English challenges: DESCRIPTIVE TEXT ----------
+   Every challenge practises one part of a descriptive text:
+   social function, generic structure (identification + description),
+   language features (simple present, adjectives, noun phrases) and reading. */
 const VOCAB = [
-  ['glasses', 'kacamata'], ['beard', 'janggut'], ['mustache', 'kumis'], ['hat', 'topi'], ['bald', 'botak'],
-  ['scar', 'bekas luka'], ['tattoo', 'tato'], ['earring', 'anting'], ['tall', 'tinggi'], ['short', 'pendek'],
-  ['hair', 'rambut'], ['shirt', 'kemeja'], ['trousers', 'celana panjang'], ['warden', 'sipir'],
-  ['prisoner', 'narapidana'], ['cell', 'sel penjara'], ['escape', 'kabur'], ['library', 'perpustakaan'],
-  ['cafeteria', 'kantin'], ['yard', 'halaman'], ['clue', 'petunjuk'], ['suspect', 'tersangka'],
-  ['blond', 'pirang'], ['purple', 'ungu'], ['yellow', 'kuning'], ['guard', 'penjaga'], ['wall', 'tembok'],
-  ['key', 'kunci'], ['liar', 'pembohong'], ['storm', 'badai'], ['thief', 'pencuri'], ['chin', 'dagu'],
-  ['cheek', 'pipi'], ['arm', 'lengan'], ['honest', 'jujur'], ['night', 'malam'],
+  ['curly', 'keriting'], ['straight', 'lurus'], ['wavy', 'bergelombang'], ['bald', 'botak'], ['slim', 'langsing'],
+  ['fat', 'gemuk'], ['tall', 'tinggi'], ['short', 'pendek'], ['handsome', 'tampan'], ['beard', 'janggut'],
+  ['mustache', 'kumis'], ['scar', 'bekas luka'], ['round face', 'wajah bulat'], ['pointed nose', 'hidung mancung'],
+  ['cheek', 'pipi'], ['chin', 'dagu'], ['eyebrow', 'alis'], ['forehead', 'dahi'], ['kind', 'baik hati'],
+  ['friendly', 'ramah'], ['shy', 'pemalu'], ['lazy', 'malas'], ['smart', 'pintar'], ['funny', 'lucu'],
+  ['grumpy', 'pemarah'], ['honest', 'jujur'], ['quiet', 'pendiam'], ['helpful', 'suka menolong'], ['strong', 'kuat'],
+  ['generous', 'dermawan'], ['glasses', 'kacamata'], ['earring', 'anting'], ['tattoo', 'tato'], ['thick', 'tebal'],
+  ['neat', 'rapi'], ['wrinkle', 'keriput'], ['appearance', 'penampilan'], ['personality', 'kepribadian'],
 ];
-// lvl = first day this question can appear (0-based)
+const ANTONYMS = [
+  ['tall', 'short'], ['fat', 'thin'], ['curly', 'straight'], ['lazy', 'hard-working'], ['quiet', 'noisy'],
+  ['young', 'old'], ['strong', 'weak'], ['kind', 'cruel'], ['neat', 'messy'], ['shy', 'confident'], ['clean', 'dirty'],
+];
+// lvl = first day (level index) this question can appear
 const GRAMMAR = [
-  { lvl: 0, q: 'He ___ a beard.', o: ['has', 'have', 'having', 'is'], a: 'has', exp: 'He / she / it memakai <b>has</b>.' },
-  { lvl: 0, q: 'I ___ glasses.', o: ['wear', 'wears', 'wearing', 'am wear'], a: 'wear', exp: 'I / you / we / they memakai kata kerja tanpa -s: <b>wear</b>.' },
-  { lvl: 0, q: 'His hair ___ red.', o: ['is', 'are', 'has', 'have'], a: 'is', exp: '"His hair" itu tunggal, jadi pakai <b>is</b>.' },
-  { lvl: 0, q: 'He was wearing ___ blue shirt.', o: ['a', 'an', 'two', 'some'], a: 'a', exp: '"blue" diawali bunyi konsonan, jadi pakai <b>a</b>.' },
-  { lvl: 0, q: 'He wears ___ earring.', o: ['an', 'a', 'two', 'many'], a: 'an', exp: '"earring" diawali bunyi vokal, jadi pakai <b>an</b>.' },
-  { lvl: 0, q: 'I saw ___ near the library.', o: ['him', 'he', 'his', 'himself'], a: 'him', exp: 'Setelah kata kerja (saw) pakai bentuk objek: <b>him</b>.' },
-  { lvl: 0, q: '___ shirt was green.', o: ['His', 'He', 'Him', "He's"], a: 'His', exp: 'Kepemilikan (bajunya) memakai <b>his</b>.' },
-  { lvl: 1, q: 'He ___ wearing a cap last night.', o: ['was', 'were', 'is', 'be'], a: 'was', exp: 'Masa lampau (last night) + he = <b>was</b>.' },
-  { lvl: 1, q: 'They ___ in the cafeteria yesterday.', o: ['were', 'was', 'are', 'is'], a: 'were', exp: 'Masa lampau + they = <b>were</b>.' },
-  { lvl: 1, q: 'He ___ wear glasses.', o: ["doesn't", "don't", "isn't", 'not'], a: "doesn't", exp: "Kalimat negatif untuk he: <b>doesn't</b> + kata kerja dasar." },
-  { lvl: 1, q: 'The prisoner ___ over the wall last night.', o: ['climbed', 'climbs', 'climb', 'climbing'], a: 'climbed', exp: 'Masa lampau: <b>climb + ed</b>.' },
-  { lvl: 1, q: 'Did you ___ him?', o: ['see', 'saw', 'seen', 'seeing'], a: 'see', exp: 'Setelah <b>did</b> pakai kata kerja bentuk dasar: <b>see</b>.' },
-  { lvl: 1, q: 'He is ___ than me.', o: ['taller', 'tall', 'more tall', 'tallest'], a: 'taller', exp: 'Membandingkan dua orang: <b>tall + er + than</b>.' },
-  { lvl: 2, q: 'Big Tony is the ___ man in the prison.', o: ['tallest', 'taller', 'most tall', 'tall'], a: 'tallest', exp: 'Paling (superlatif): <b>the + tall + est</b>.' },
-  { lvl: 2, q: 'He has ___ hair.', o: ['short brown', 'brown short', 'shorts brown', 'brown shorts'], a: 'short brown', exp: 'Urutan kata sifat: ukuran dulu, lalu warna: <b>short brown</b>.' },
-  { lvl: 2, q: 'Where ___ you last night?', o: ['were', 'was', 'are', 'did'], a: 'were', exp: 'Masa lampau + you = <b>were</b>.' },
-  { lvl: 2, q: 'I ___ sleeping when he escaped.', o: ['was', 'were', 'am', 'did'], a: 'was', exp: 'Past continuous: I <b>was</b> + kata kerja -ing.' },
-  { lvl: 2, q: 'He ran away ___ the storm.', o: ['during', 'between', 'under', 'among'], a: 'during', exp: '<b>during</b> = selama / ketika.' },
+  { lvl: 0, q: 'He ___ a thick beard.', o: ['has', 'have', 'having', 'is'], a: 'has', exp: 'Descriptive text memakai <b>simple present</b>. He / she / it + <b>has</b>.' },
+  { lvl: 0, q: 'I ___ glasses.', o: ['wear', 'wears', 'wearing', 'am wear'], a: 'wear', exp: 'Simple present: I / you / we / they + kata kerja dasar: <b>wear</b>.' },
+  { lvl: 0, q: 'His hair ___ black and curly.', o: ['is', 'are', 'has', 'have'], a: 'is', exp: '"His hair" itu tunggal, jadi pakai <b>is</b>.' },
+  { lvl: 0, q: 'My cellmate ___ very tall.', o: ['is', 'are', 'has', 'be'], a: 'is', exp: 'Untuk menyebut sifat/ciri (tall) pakai <b>is</b> (linking verb).' },
+  { lvl: 0, q: 'Big Tony and Rusty ___ very strong.', o: ['are', 'is', 'has', 'am'], a: 'are', exp: 'Dua orang (they) memakai <b>are</b>.' },
+  { lvl: 0, q: 'He always ___ an earring.', o: ['wears', 'wear', 'wearing', 'is wear'], a: 'wears', exp: 'Simple present: he + kata kerja <b>+ s</b>: <b>wears</b>.' },
+  { lvl: 0, q: 'His eyes ___ brown.', o: ['are', 'is', 'has', 'am'], a: 'are', exp: '"eyes" jamak, jadi pakai <b>are</b>.' },
+  { lvl: 1, q: 'He ___ wear glasses.', o: ["doesn't", "don't", "isn't", 'not'], a: "doesn't", exp: "Negatif simple present untuk he: <b>doesn't</b> + kata kerja dasar." },
+  { lvl: 1, q: '___ he have a scar?', o: ['Does', 'Do', 'Is', 'Has'], a: 'Does', exp: 'Pertanyaan simple present untuk he: <b>Does</b> + he + kata kerja dasar.' },
+  { lvl: 1, q: 'Doc ___ books in the library every night.', o: ['reads', 'read', 'reading', 'is read'], a: 'reads', exp: 'Kebiasaan (every night) memakai simple present: <b>reads</b>.' },
+  { lvl: 1, q: 'He has ___ hair.', o: ['short brown', 'brown short', 'shorts brown', 'brown shorts'], a: 'short brown', exp: 'Urutan kata sifat: <b>ukuran</b> (short) dulu, lalu <b>warna</b> (brown).' },
+  { lvl: 1, q: 'He wears ___ .', o: ['a red cap', 'a cap red', 'red a cap', 'cap a red'], a: 'a red cap', exp: 'Noun phrase: <b>a + kata sifat + kata benda</b>: a red cap.' },
+  { lvl: 1, q: 'He has a scar ___ his cheek.', o: ['on', 'at', 'in', 'under'], a: 'on', exp: 'Di permukaan (pipi) memakai <b>on</b>: a scar on his cheek.' },
+  { lvl: 2, q: 'He is a ___ man.', o: ['kind old', 'old kind', 'kindly old', 'old kindly'], a: 'kind old', exp: 'Urutan kata sifat: <b>opini</b> (kind) sebelum <b>umur</b> (old).' },
+  { lvl: 2, q: 'He has ___ eyes.', o: ['big brown', 'brown big', 'bigly brown', 'brown bigly'], a: 'big brown', exp: 'Urutan kata sifat: <b>ukuran</b> (big) sebelum <b>warna</b> (brown).' },
+  { lvl: 2, q: 'He has ___ hair.', o: ['long curly black', 'black curly long', 'curly long black', 'long black curly'], a: 'long curly black', exp: 'Urutan: <b>ukuran</b> (long) &rarr; <b>bentuk</b> (curly) &rarr; <b>warna</b> (black).' },
+  { lvl: 2, q: 'He wears ___ jacket.', o: ['an old leather', 'a leather old', 'an leather old', 'a old leather'], a: 'an old leather', exp: 'Urutan: <b>umur</b> (old) sebelum <b>bahan</b> (leather). "old" diawali vokal: <b>an</b>.' },
+  { lvl: 2, q: "He ___ like noisy people.", o: ["doesn't", "don't", "isn't", "aren't"], a: "doesn't", exp: "Negatif simple present untuk he: <b>doesn't like</b>." },
+  { lvl: 2, q: 'His face is ___, like a ball.', o: ['round', 'square', 'pointed', 'curly'], a: 'round', exp: 'Seperti bola = <b>round</b> (bulat).' },
 ];
 const ORDER = [
-  { lvl: 0, en: 'He has a beard', id: 'Dia punya janggut' },
-  { lvl: 0, en: 'I saw him', id: 'Aku melihatnya' },
-  { lvl: 0, en: 'His shirt is red', id: 'Bajunya merah' },
+  { lvl: 0, en: 'He has black hair', id: 'Rambutnya hitam' },
   { lvl: 0, en: 'He is very tall', id: 'Dia sangat tinggi' },
-  { lvl: 1, en: 'He was wearing a cap', id: 'Dia memakai topi' },
-  { lvl: 1, en: 'I saw him in the yard', id: 'Aku melihatnya di halaman' },
-  { lvl: 1, en: "He doesn't wear glasses", id: 'Dia tidak memakai kacamata' },
-  { lvl: 1, en: 'The prisoner escaped last night', id: 'Napi itu kabur semalam' },
-  { lvl: 1, en: 'He is taller than me', id: 'Dia lebih tinggi dariku' },
-  { lvl: 2, en: 'He climbed over the wall', id: 'Dia memanjat tembok' },
-  { lvl: 2, en: 'I was sleeping in my cell', id: 'Aku sedang tidur di selku' },
-  { lvl: 2, en: 'Please do not tell the guards', id: 'Tolong jangan bilang ke penjaga' },
-  { lvl: 2, en: 'He ran away during the storm', id: 'Dia kabur saat badai' },
+  { lvl: 0, en: 'He wears glasses', id: 'Dia memakai kacamata' },
+  { lvl: 0, en: 'Big Tony is my cellmate', id: 'Big Tony adalah teman satu selku' },
+  { lvl: 1, en: 'He has a round face', id: 'Wajahnya bulat' },
+  { lvl: 1, en: "He doesn't wear a hat", id: 'Dia tidak memakai topi' },
+  { lvl: 1, en: 'He is kind and friendly', id: 'Dia baik hati dan ramah' },
+  { lvl: 1, en: 'He has a scar on his cheek', id: 'Ada bekas luka di pipinya' },
+  { lvl: 2, en: 'He has short curly brown hair', id: 'Rambutnya cokelat, pendek, dan keriting' },
+  { lvl: 2, en: 'He always tells funny jokes', id: 'Dia selalu menceritakan lelucon lucu' },
+  { lvl: 2, en: 'Doc is a quiet old man', id: 'Doc adalah pria tua yang pendiam' },
+  { lvl: 2, en: 'He has big brown eyes', id: 'Matanya besar dan cokelat' },
 ];
+// facts about descriptive text itself (social function, structure, language features)
+const THEORY = [
+  { lvl: 0, q: 'A descriptive text describes ___.', o: ['a particular person, place or thing', 'past events in order', 'how to make something', 'the news of the day'],
+    a: 'a particular person, place or thing', exp: 'Descriptive text menggambarkan <b>orang, tempat, atau benda tertentu</b>.' },
+  { lvl: 0, q: 'What is the <b>purpose</b> of a descriptive text?', o: ['to describe what someone or something is like', 'to tell a funny story', 'to explain how to do something', 'to ask for help'],
+    a: 'to describe what someone or something is like', exp: 'Tujuan (social function) descriptive text: <b>menggambarkan seperti apa</b> seseorang atau sesuatu.' },
+  { lvl: 0, q: 'Which title fits a <b>descriptive text</b>?', o: ['My Cellmate, Big Tony', 'How to Clean a Cell', 'The Night I Escaped', 'Prison Rules for Visitors'],
+    a: 'My Cellmate, Big Tony', exp: '"My Cellmate, Big Tony" menggambarkan <b>satu orang tertentu</b>. Yang lain: prosedur, cerita, aturan.' },
+  { lvl: 0, q: 'Which sentence describes <b>physical appearance</b>?', o: ['He has a round face.', 'He is very helpful.', 'He likes reading.', 'He is honest.'],
+    a: 'He has a round face.', exp: 'Penampilan fisik = yang bisa dilihat: wajah, rambut, tubuh, pakaian. <b>He has a round face.</b>' },
+  { lvl: 0, q: 'Which sentence describes <b>personality</b>?', o: ['He is very friendly.', 'He has a beard.', 'He wears glasses.', 'He is tall.'],
+    a: 'He is very friendly.', exp: 'Kepribadian = sifat seseorang: kind, friendly, lazy... <b>He is very friendly.</b>' },
+  { lvl: 1, q: 'The generic structure of a descriptive text is ___.', o: ['Identification &ndash; Description', 'Orientation &ndash; Events &ndash; Reorientation', 'Goal &ndash; Materials &ndash; Steps', 'Thesis &ndash; Arguments &ndash; Conclusion'],
+    a: 'Identification &ndash; Description', exp: 'Struktur descriptive text: <b>Identification</b> (siapa/apa) lalu <b>Description</b> (rinciannya).' },
+  { lvl: 1, q: 'The <b>identification</b> part tells us ___.', o: ['who or what is described', 'the steps to make something', 'the ending of a story', 'the writer\'s opinion about a problem'],
+    a: 'who or what is described', exp: 'Identification = memperkenalkan <b>siapa atau apa</b> yang digambarkan.' },
+  { lvl: 1, q: 'The <b>description</b> part tells us about ___.', o: ['appearance, personality and habits', 'the time and place of a story', 'a problem and its solution', 'the materials we need'],
+    a: 'appearance, personality and habits', exp: 'Description = rincian: <b>penampilan, kepribadian, kebiasaan</b>.' },
+  { lvl: 1, q: 'A descriptive text usually uses the ___ tense.', o: ['simple present', 'simple past', 'simple future', 'past continuous'],
+    a: 'simple present', exp: 'Descriptive text menggambarkan keadaan sekarang, jadi memakai <b>simple present</b> (is, has, wears).' },
+  { lvl: 1, q: 'Which sentence is in the <b>simple present</b> tense?', o: ['He has curly hair.', 'He had curly hair.', 'He will have curly hair.', 'He was having curly hair.'],
+    a: 'He has curly hair.', exp: '<b>He has</b> = simple present. had = past, will have = future.' },
+  { lvl: 1, q: 'Which kind of words do we use most to describe people?', o: ['adjectives (tall, kind, curly)', 'time words (yesterday, then)', 'commands (open, cut, mix)', 'question words (why, when)'],
+    a: 'adjectives (tall, kind, curly)', exp: 'Descriptive text banyak memakai <b>adjectives</b> (kata sifat).' },
+  { lvl: 2, q: 'Which one is a <b>specific</b> participant (one particular person)?', o: ['my uncle, Pak Budi', 'people', 'all prisoners', 'men'],
+    a: 'my uncle, Pak Budi', exp: 'Descriptive text membahas <b>satu orang/benda tertentu</b> (specific participant), bukan orang secara umum.' },
+  { lvl: 2, q: '"He has a <b>pointed</b> nose." The word <b>pointed</b> is a(n) ___.', o: ['adjective', 'noun', 'verb', 'adverb'],
+    a: 'adjective', exp: '<b>pointed</b> (mancung) menjelaskan kata benda "nose", jadi itu <b>adjective</b>.' },
+  { lvl: 2, q: 'What do we usually <b>NOT</b> find in a descriptive text?', o: ['steps to make something', 'adjectives', 'the simple present tense', 'details about appearance'],
+    a: 'steps to make something', exp: 'Langkah-langkah ada di <b>procedure text</b>, bukan descriptive text.' },
+  { lvl: 2, q: '"Rusty is the cook in our prison." This sentence is the ___.', o: ['identification', 'description', 'orientation', 'conclusion'],
+    a: 'identification', exp: 'Kalimat ini <b>memperkenalkan</b> siapa yang digambarkan: identification.' },
+  { lvl: 2, q: '"He has a long beard and he always wears a cap." This sentence is part of the ___.', o: ['description', 'identification', 'orientation', 'reorientation'],
+    a: 'description', exp: 'Kalimat ini memberi <b>rincian penampilan</b>: description.' },
+];
+
+/* ---------- a short descriptive text about one prisoner ---------- */
+const DT_ROLES = [
+  ['is my cellmate in Cell Block A', 'My Cellmate'],
+  ['is the cook in the prison kitchen', 'The Prison Cook'],
+  ['is the oldest prisoner in this prison', 'The Oldest Prisoner'],
+  ['works in the prison library', 'The Library Helper'],
+  ['is the best football player in the yard', 'The Football Star'],
+  ['is a new prisoner in our block', 'The New Prisoner'],
+];
+const DT_PERS = [
+  { adj: 'kind', id: 'baik hati', syn: 'caring', habit: 'He often shares his food with other prisoners.' },
+  { adj: 'funny', id: 'lucu', syn: 'humorous', habit: 'He always tells jokes in the cafeteria.' },
+  { adj: 'quiet', id: 'pendiam', syn: 'silent', habit: 'He rarely talks to other people.' },
+  { adj: 'friendly', id: 'ramah', habit: 'He says hello to everyone every morning.' },
+  { adj: 'lazy', id: 'malas', habit: 'He sleeps until noon every day.' },
+  { adj: 'smart', id: 'pintar', syn: 'clever', habit: 'He reads many books in the library.', place: 'in the library' },
+  { adj: 'grumpy', id: 'pemarah', syn: 'bad-tempered', habit: 'He gets angry very easily.' },
+  { adj: 'strong', id: 'kuat', syn: 'powerful', habit: 'He lifts heavy weights in the yard every morning.', place: 'in the yard' },
+  { adj: 'shy', id: 'pemalu', syn: 'timid', habit: 'He always looks down when people talk to him.' },
+  { adj: 'helpful', id: 'suka menolong', habit: 'He helps other prisoners in the kitchen every day.', place: 'in the kitchen' },
+];
+const DT_ADJ_ID = {
+  tall: 'tinggi', short: 'pendek', thick: 'tebal', thin: 'tipis', round: 'bulat', oval: 'lonjong', square: 'persegi',
+  pointed: 'mancung', flat: 'pesek', curly: 'keriting', straight: 'lurus', wavy: 'bergelombang', long: 'panjang',
+  small: 'kecil', big: 'besar', slim: 'langsing', warm: 'hangat', bald: 'botak',
+};
+const PANTS_WORDS = { jeans: 'jeans', black: 'black trousers', brown: 'brown trousers' };
+
+// Build a descriptive text. visibleOnly: only say things a face photo can show (for picture questions).
+function describePrisoner(p, name, visibleOnly) {
+  const role = pick(DT_ROLES), pers = pick(DT_PERS);
+  const S = [];   // { en, part: 'ident' | 'look' | 'pers', attr }
+  S.push({ en: `${name} ${role[0]}.`, part: 'ident' });
+  const look = [];
+  if (!visibleOnly && Math.random() < 0.7) look.push({ en: p.height === 'tall' ? 'He is very tall and slim.' : p.height === 'short' ? 'He is quite short.' : 'He is not very tall, but he is not short.', attr: 'height' });
+  if (!visibleOnly && Math.random() < 0.6) {
+    const face = pick(['round', 'oval', 'square']), nose = pick(['pointed', 'flat', 'big']);
+    look.push({ en: `He has ${face === 'oval' ? 'an' : 'a'} ${face} face and a ${nose} nose.`, attr: 'face', face, nose });
+  }
+  if (p.hair === 'bald') look.push({ en: 'He is bald.', attr: 'hair' });
+  else if (visibleOnly) look.push({ en: `He has ${p.hair} hair.`, attr: 'hair' });
+  else {
+    const len = pick(['short', 'long']), shape = pick(['curly', 'straight', 'wavy', '']);
+    look.push({ en: `He has ${len} ${shape ? shape + ' ' : ''}${p.hair} hair.`, attr: 'hair', len, shape });
+  }
+  if (p.facial === 'beard') look.push({ en: 'He has a thick beard.', attr: 'facial' });
+  if (p.facial === 'mustache') look.push({ en: 'He has a thin mustache.', attr: 'facial' });
+  if (p.glasses === 'yes') look.push({ en: 'He wears glasses.', attr: 'glasses' });
+  if (p.hat === 'cap') look.push({ en: 'He always wears a cap.', attr: 'hat' });
+  if (p.hat === 'beanie') look.push({ en: 'He always wears a warm beanie.', attr: 'hat' });
+  if (p.mark === 'scar') look.push({ en: 'He has a scar on his cheek.', attr: 'mark' });
+  if (p.mark === 'earring') look.push({ en: 'He wears a small earring.', attr: 'mark' });
+  if (p.mark === 'tattoo' && !visibleOnly) look.push({ en: 'He has a tattoo on his arm.', attr: 'mark' });
+  look.push({ en: visibleOnly ? `He wears a ${p.top} shirt.` : `He usually wears a ${p.top} shirt and ${PANTS_WORDS[p.pants]}.`, attr: 'top' });
+  S.push(...look.map((l) => ({ ...l, part: 'look' })));
+  S.push({ en: `He is very ${pers.adj}.`, part: 'pers', attr: 'pers' });
+  S.push({ en: pers.habit, part: 'pers', attr: 'habit' });
+  return { name, role, pers, S, p };
+}
+function textHtml(T, numbered) {
+  const body = T.S.map((s, i) => (numbered ? `<sup>${i + 1}</sup>` : '') + s.en).join(' ');
+  return `<h5>${T.role[1]}: ${T.name}</h5><p>${body}</p>`;
+}
+const sentNo = (T, s) => T.S.indexOf(s) + 1;
+const ADJ_SET = new Set(['tall', 'short', 'slim', 'thick', 'thin', 'warm', 'small', 'round', 'oval', 'square', 'pointed', 'flat', 'big',
+  'long', 'curly', 'straight', 'wavy', 'black', 'brown', 'blond', 'red', 'gray', 'bald', 'green', 'blue', 'yellow', 'purple', 'white',
+  'kind', 'funny', 'quiet', 'friendly', 'lazy', 'smart', 'grumpy', 'strong', 'shy', 'helpful', 'heavy', 'new', 'old', 'oldest', 'best']);
+const NOT_MENTIONED = ['his family', 'his age', 'his shoes', 'his favourite food', 'his hometown', 'his crime'];
+const TOPIC_OF = { hair: 'his hair', face: 'his face', height: 'his height', facial: 'his beard or mustache', glasses: 'his glasses',
+  hat: 'his hat', mark: 'a mark on his body', top: 'his clothes', pers: 'his personality', habit: 'his habit' };
+
+// one reading question about a descriptive text
+function readingQuestion(level) {
+  const p = randomPerson();
+  const name = pick(PRISONER_NAMES);
+  const T = describePrisoner(p, name, false);
+  const look = T.S.filter((s) => s.part === 'look');
+  const kinds = ['pers', 'topic', 'part1', 'meaning', 'hair'];
+  if (level >= 1) kinds.push('true', 'notin', 'ref', 'adj', 'part2', 'wear');
+  if (level >= 2) kinds.push('infer', 'syn', 'place', 'true', 'notin');
+  for (let k = 0; k < 20; k++) {
+    const t = pick(kinds);
+    let r = null;
+    if (t === 'pers') {
+      const others = shuffle(DT_PERS.filter((x) => x.adj !== T.pers.adj)).slice(0, 3).map((x) => x.adj);
+      r = { ask: `What kind of person is ${name}?`, qid: `Seperti apa kepribadian ${name}?`, options: shuffle([T.pers.adj, ...others]), answer: T.pers.adj,
+        exp: `Teks berkata "He is very <b>${T.pers.adj}</b>" (${T.pers.id}).` };
+    } else if (t === 'infer') {   // personality only from the habit
+      T.S = T.S.filter((s) => s.attr !== 'pers');
+      const others = shuffle(DT_PERS.filter((x) => x.adj !== T.pers.adj && !(T.pers.adj === 'kind' && x.adj === 'helpful') && !(T.pers.adj === 'helpful' && x.adj === 'kind'))).slice(0, 3).map((x) => x.adj);
+      r = { ask: `"${T.pers.habit}" This shows that ${name} is ___.`, qid: `Dari kebiasaannya, kita tahu ${name} itu orang yang ...`, options: shuffle([T.pers.adj, ...others]), answer: T.pers.adj,
+        exp: `Kebiasaan itu menunjukkan dia <b>${T.pers.adj}</b> (${T.pers.id}).` };
+    } else if (t === 'topic') {
+      const ans = `${name}'s appearance and personality`;
+      r = { ask: 'What is the text about?', qid: 'Teks ini membahas tentang apa?',
+        options: shuffle([ans, `how ${name} escaped from the prison`, 'the food in the prison kitchen', 'the job of a prison warden']), answer: ans,
+        exp: `Descriptive text ini menggambarkan <b>penampilan dan kepribadian ${name}</b>.` };
+    } else if (t === 'part1') {
+      r = { ask: 'Sentence 1 is the ___ part of the text.', qid: 'Kalimat 1 adalah bagian ... dari teks.', numbered: true,
+        options: shuffle(['identification', 'description', 'orientation', 'conclusion']), answer: 'identification',
+        exp: `Kalimat 1 memperkenalkan siapa ${name}: itu <b>identification</b>.` };
+    } else if (t === 'part2') {
+      r = { ask: `Sentences 2 to ${T.S.length} are the ___ part of the text.`, qid: `Kalimat 2 sampai ${T.S.length} adalah bagian ... dari teks.`, numbered: true,
+        options: shuffle(['description', 'identification', 'orientation', 'resolution']), answer: 'description',
+        exp: 'Kalimat-kalimat itu memberi rincian penampilan dan sifat: <b>description</b>.' };
+    } else if (t === 'meaning') {
+      const words = [];
+      for (const s of look) for (const w of s.en.replace(/[.,]/g, '').split(' ')) if (DT_ADJ_ID[w] && !words.includes(w)) words.push(w);
+      if (!words.length) continue;
+      const w = pick(words);
+      const wrongs = shuffle(Object.keys(DT_ADJ_ID).filter((x) => DT_ADJ_ID[x] !== DT_ADJ_ID[w] && !words.includes(x))).slice(0, 3).map((x) => DT_ADJ_ID[x]);
+      r = { ask: `The word "<b>${w}</b>" in the text means ___.`, qid: `Kata "${w}" dalam teks artinya ...`, options: shuffle([DT_ADJ_ID[w], ...wrongs]), answer: DT_ADJ_ID[w],
+        exp: `<b>${w}</b> = ${DT_ADJ_ID[w]}.` };
+    } else if (t === 'hair') {
+      if (p.hair === 'bald') continue;
+      const cols = shuffle(ATTR_VALUES.hair.filter((h) => h !== 'bald' && h !== p.hair)).slice(0, 3);
+      r = { ask: `What colour is ${name}'s hair?`, qid: `Apa warna rambut ${name}?`, options: shuffle([p.hair, ...cols]), answer: p.hair,
+        exp: `Teks berkata: "${T.S.find((s) => s.attr === 'hair').en}"` };
+    } else if (t === 'wear') {
+      const ans = `a ${p.top} shirt and ${PANTS_WORDS[p.pants]}`;
+      const wr = new Set();
+      while (wr.size < 3) {
+        const top = pick(ATTR_VALUES.top), pants = pick(ATTR_VALUES.pants);
+        const s = `a ${top} shirt and ${PANTS_WORDS[pants]}`;
+        if (s !== ans) wr.add(s);
+      }
+      r = { ask: `What does ${name} usually wear?`, qid: `Apa yang biasanya dipakai ${name}?`, options: shuffle([ans, ...wr]), answer: ans,
+        exp: `Teks berkata: "He usually wears <b>${ans}</b>."` };
+    } else if (t === 'true') {
+      const facts = ['hair', 'facial', 'glasses', 'hat', 'top'].filter((a) => look.some((s) => s.attr === a));
+      if (!facts.length) continue;
+      const a = pick(facts);
+      const answer = featureSentence(a, p[a], name);
+      const wrong = [];
+      for (const a2 of shuffle(['hair', 'facial', 'glasses', 'hat', 'top', 'height'])) {
+        const vals = ATTR_VALUES[a2].filter((v) => v !== p[a2]);
+        const s = featureSentence(a2, pick(vals), name);
+        if (s && s !== answer && !wrong.includes(s)) wrong.push(s);
+        if (wrong.length === 3) break;
+      }
+      if (wrong.length < 3) continue;
+      r = { ask: 'Which statement is <b>TRUE</b> according to the text?', qid: 'Pernyataan mana yang BENAR menurut teks?', options: shuffle([answer, ...wrong]), answer,
+        exp: `Teks berkata: "${look.find((s) => s.attr === a).en}"` };
+    } else if (t === 'notin') {
+      const said = [...new Set(T.S.filter((s) => TOPIC_OF[s.attr]).map((s) => TOPIC_OF[s.attr]))];
+      if (said.length < 3) continue;
+      const ans = pick(NOT_MENTIONED);
+      r = { ask: 'Which information is <b>NOT</b> in the text?', qid: 'Informasi mana yang TIDAK ada di teks?', options: shuffle([ans, ...shuffle(said).slice(0, 3)]), answer: ans,
+        exp: `Teks tidak membahas <b>${ans}</b>.` };
+    } else if (t === 'ref') {
+      const s = pick(T.S.slice(1).filter((x) => x.en.startsWith('He ')));
+      r = { ask: `The word "<b>He</b>" in sentence ${sentNo(T, s)} refers to ___.`, qid: `Kata "He" pada kalimat ${sentNo(T, s)} merujuk kepada ...`, numbered: true,
+        options: shuffle([name, 'the warden', 'the writer', 'another prisoner']), answer: name,
+        exp: `Seluruh teks menggambarkan ${name}, jadi "He" = <b>${name}</b>.` };
+    } else if (t === 'adj') {
+      const cands = T.S.slice(1).filter((s) => s.en.replace(/[.,]/g, '').split(' ').filter((w) => ADJ_SET.has(w)).length === 1);
+      if (!cands.length) continue;
+      const s = pick(cands);
+      const words = s.en.replace(/[.,]/g, '').split(' ');
+      const adj = words.find((w) => ADJ_SET.has(w));
+      const others = shuffle([...new Set(words.filter((w) => w !== adj && !['a', 'an', 'and', 'the', 'very'].includes(w.toLowerCase())))]).slice(0, 3);
+      if (others.length < 3) continue;
+      r = { ask: `Which word in sentence ${sentNo(T, s)} is an <b>adjective</b>?`, qid: `Kata mana di kalimat ${sentNo(T, s)} yang merupakan kata sifat?`, numbered: true,
+        options: shuffle([adj, ...others]), answer: adj, exp: `<b>${adj}</b> adalah kata sifat (adjective): menjelaskan seperti apa seseorang/sesuatu.` };
+    } else if (t === 'syn') {
+      if (!T.pers.syn) continue;
+      const wr = shuffle(DT_PERS.filter((x) => x.syn && x.adj !== T.pers.adj).map((x) => x.syn)).slice(0, 3);
+      r = { ask: `The word "<b>${T.pers.adj}</b>" in the text has a similar meaning to ___.`, qid: `Kata "${T.pers.adj}" dalam teks punya arti yang mirip dengan ...`,
+        options: shuffle([T.pers.syn, ...wr]), answer: T.pers.syn, exp: `<b>${T.pers.adj}</b> &asymp; <b>${T.pers.syn}</b> (${T.pers.id}).` };
+    } else if (t === 'place') {
+      if (!T.pers.place) continue;
+      const wr = shuffle(['in the library', 'in the yard', 'in the kitchen', 'in the shower', 'in the office'].filter((x) => x !== T.pers.place)).slice(0, 3);
+      r = { ask: `Where can we often find ${name}?`, qid: `Di mana kita sering menemukan ${name}?`, options: shuffle([T.pers.place, ...wr]), answer: T.pers.place,
+        exp: `Teks berkata: "${T.pers.habit}"` };
+    }
+    if (r) {
+      return { key: 'r' + t + name + r.answer, kind: 'choice', tag: 'READING', text: textHtml(T, r.numbered),
+        q: 'Read the descriptive text and answer the question.', ask: r.ask, qid: r.qid, options: r.options, answer: r.answer, exp: r.exp };
+    }
+  }
+  return null;
+}
 
 /* ---------- describing people (picture / difference questions) ---------- */
 const PIC_ATTRS = ['hair', 'facial', 'glasses', 'hat', 'top', 'mark'];   // visible in a face photo
@@ -284,29 +509,29 @@ function changedCopy(p, attr) {
 }
 
 const ODD = [
-  { o: ['cap', 'beanie', 'hat', 'shoe'], a: 'shoe', exp: 'cap, beanie, hat = jenis <b>topi</b>. shoe = sepatu.' },
-  { o: ['red', 'green', 'purple', 'tall'], a: 'tall', exp: 'red, green, purple = <b>warna</b>. tall = tinggi.' },
-  { o: ['beard', 'mustache', 'hair', 'shirt'], a: 'shirt', exp: 'beard, mustache, hair = <b>rambut</b>. shirt = baju.' },
-  { o: ['library', 'cafeteria', 'yard', 'prisoner'], a: 'prisoner', exp: 'library, cafeteria, yard = <b>tempat</b>. prisoner = orang.' },
-  { o: ['tall', 'short', 'medium', 'yellow'], a: 'yellow', exp: 'tall, short, medium = <b>tinggi badan</b>. yellow = warna.' },
-  { o: ['shirt', 'trousers', 'jeans', 'scar'], a: 'scar', exp: 'shirt, trousers, jeans = <b>pakaian</b>. scar = bekas luka.' },
-  { o: ['warden', 'guard', 'prisoner', 'storm'], a: 'storm', exp: 'warden, guard, prisoner = <b>orang</b>. storm = badai.' },
-  { o: ['run', 'escape', 'climb', 'blond'], a: 'blond', exp: 'run, escape, climb = <b>kata kerja</b>. blond = kata sifat.' },
-  { o: ['scar', 'tattoo', 'earring', 'kitchen'], a: 'kitchen', exp: 'scar, tattoo, earring = <b>ciri di tubuh</b>. kitchen = dapur.' },
-  { o: ['was', 'were', 'is', 'cap'], a: 'cap', exp: 'was, were, is = bentuk <b>to be</b>. cap = topi.' },
+  { o: ['kind', 'friendly', 'honest', 'curly'], a: 'curly', exp: 'kind, friendly, honest = <b>kepribadian</b>. curly = bentuk rambut (penampilan).' },
+  { o: ['curly', 'straight', 'wavy', 'lazy'], a: 'lazy', exp: 'curly, straight, wavy = <b>bentuk rambut</b>. lazy = sifat.' },
+  { o: ['tall', 'short', 'slim', 'shy'], a: 'shy', exp: 'tall, short, slim = <b>bentuk tubuh</b>. shy = sifat (pemalu).' },
+  { o: ['round', 'oval', 'square', 'smart'], a: 'smart', exp: 'round, oval, square = <b>bentuk wajah</b>. smart = sifat (pintar).' },
+  { o: ['eyes', 'nose', 'mouth', 'jacket'], a: 'jacket', exp: 'eyes, nose, mouth = <b>bagian wajah</b>. jacket = pakaian.' },
+  { o: ['shirt', 'trousers', 'cap', 'cheek'], a: 'cheek', exp: 'shirt, trousers, cap = <b>pakaian</b>. cheek = pipi.' },
+  { o: ['is', 'has', 'wears', 'yesterday'], a: 'yesterday', exp: 'is, has, wears = kata kerja <b>simple present</b>. yesterday = kata waktu lampau.' },
+  { o: ['beard', 'mustache', 'scar', 'friendly'], a: 'friendly', exp: 'beard, mustache, scar = <b>ciri di wajah</b>. friendly = sifat.' },
+  { o: ['lazy', 'grumpy', 'rude', 'kind'], a: 'kind', exp: 'lazy, grumpy, rude = sifat <b>buruk</b>. kind = sifat baik.' },
+  { o: ['identification', 'description', 'adjective', 'orientation'], a: 'orientation', exp: 'Identification &amp; description = <b>struktur descriptive text</b>. orientation ada di recount/narrative. (adjective = ciri kebahasaannya.)' },
 ];
 // listening: the first sentence is spoken, the others sound similar
 const LISTEN = [
   ['He is tall.', 'He is small.', 'She is tall.', 'He was tall.'],
   ['He has a red cap.', 'He has a bad cap.', 'He had a red cap.', 'She has a red cap.'],
-  ['I saw him in the yard.', 'I saw them in the yard.', 'I see him in the yard.', 'I saw him in the car.'],
   ['He wears glasses.', 'He wore glasses.', 'She wears glasses.', 'He wears classes.'],
-  ['The prisoner escaped.', 'The prisoners escaped.', 'The prisoner escapes.', 'The prisoner is scared.'],
   ['His shirt is green.', 'His skirt is green.', 'His shirt is clean.', 'Her shirt is green.'],
   ['He has a beard.', 'He has a bird.', 'He had a beard.', 'We have a beard.'],
-  ['Lock the door.', 'Look at the door.', 'Lock the floor.', 'Knock on the door.'],
-  ['He was hiding in the library.', 'He is hiding in the library.', 'He was riding in the library.', 'She was hiding in the library.'],
-  ['The guard is sleeping.', 'The guards are sleeping.', 'The guard was sleeping.', 'The card is sleeping.'],
+  ['He has curly hair.', 'He has curly ears.', 'He had curly hair.', 'She has curly hair.'],
+  ['He is very kind.', 'He is very kid.', 'He was very kind.', 'She is very kind.'],
+  ['He has a round face.', 'He has a brown face.', 'He had a round face.', 'He has a round vase.'],
+  ['His eyes are blue.', 'His ears are blue.', 'Her eyes are blue.', 'His eyes were blue.'],
+  ['He is thin and tall.', 'He is thin and small.', 'He is tin and tall.', 'She is thin and tall.'],
 ];
 const HAS_TTS = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
@@ -317,45 +542,59 @@ function makeQuestion(level, used, onlyTypes) {
     const t = pick(types);
     let q = null;
     if (t === 'vocab') {
-      const [en, id] = pick(VOCAB);
-      const others = shuffle(VOCAB.filter((v) => v[0] !== en)).slice(0, 3);
-      if (Math.random() < 0.6) {
-        q = { key: 'v' + en, kind: 'choice', q: `What is "<b>${id}</b>" in English?`, qid: `Apa bahasa Inggrisnya "${id}"?`,
-          options: shuffle([en, ...others.map((o) => o[0])]), answer: en, exp: `"${id}" = <b>${en}</b>` };
+      const r = Math.random();
+      if (r < 0.3 && level >= 1) {   // antonyms
+        const [w, opp] = pick(ANTONYMS);
+        const others = shuffle(ANTONYMS.filter((x) => x[0] !== w && x[1] !== opp).map((x) => pick(x))).slice(0, 3);
+        q = { key: 'a' + w, kind: 'choice', tag: 'VOCABULARY', q: `The <b>opposite</b> of "<b>${w}</b>" is ___.`, qid: `Lawan kata "${w}" adalah ...`,
+          options: shuffle([opp, ...others]), answer: opp, exp: `<b>${w}</b> &harr; <b>${opp}</b>` };
       } else {
-        q = { key: 'v' + en, kind: 'choice', q: `What does "<b>${en}</b>" mean?`, qid: `Apa arti "${en}"?`,
-          options: shuffle([id, ...others.map((o) => o[1])]), answer: id, exp: `<b>${en}</b> = ${id}` };
+        const [en, id] = pick(VOCAB);
+        const others = shuffle(VOCAB.filter((v) => v[0] !== en)).slice(0, 3);
+        if (r < 0.65) {
+          q = { key: 'v' + en, kind: 'choice', tag: 'VOCABULARY', q: `What is "<b>${id}</b>" in English?`, qid: `Apa bahasa Inggrisnya "${id}"?`,
+            options: shuffle([en, ...others.map((o) => o[0])]), answer: en, exp: `"${id}" = <b>${en}</b>` };
+        } else {
+          q = { key: 'v' + en, kind: 'choice', tag: 'VOCABULARY', q: `What does "<b>${en}</b>" mean?`, qid: `Apa arti "${en}"?`,
+            options: shuffle([id, ...others.map((o) => o[1])]), answer: id, exp: `<b>${en}</b> = ${id}` };
+        }
       }
     } else if (t === 'grammar') {
       const g = pick(GRAMMAR.filter((x) => x.lvl <= level));
-      q = { key: 'g' + g.q, kind: 'choice', q: 'Complete the sentence:<br><b>' + g.q + '</b>', qid: 'Lengkapi kalimatnya.',
+      q = { key: 'g' + g.q, kind: 'choice', tag: 'LANGUAGE FEATURES', q: 'Complete the description:<br><b>' + g.q + '</b>', qid: 'Lengkapi kalimat deskripsinya.',
         options: shuffle(g.o), answer: g.a, exp: g.exp };
+    } else if (t === 'theory') {
+      const g = pick(THEORY.filter((x) => x.lvl <= level));
+      q = { key: 't' + g.q, kind: 'choice', tag: 'DESCRIPTIVE TEXT', q: g.q, qid: 'Pilih jawaban yang benar tentang descriptive text.',
+        options: shuffle(g.o), answer: g.a, exp: g.exp };
+    } else if (t === 'read') {
+      q = readingQuestion(level);
     } else if (t === 'order') {
       const o = pick(ORDER.filter((x) => x.lvl <= level));
       const words = o.en.split(' ');
       let mixed = shuffle(words);
       for (let k = 0; k < 10 && mixed.join(' ') === o.en; k++) mixed = shuffle(words);
-      q = { key: 'o' + o.en, kind: 'order', q: 'Put the words in the right order:', qid: `Susun kata-katanya. (Artinya: "${o.id}")`,
+      q = { key: 'o' + o.en, kind: 'order', tag: 'BUILD A DESCRIPTION', q: 'Put the words in the right order:', qid: `Susun kata-katanya. (Artinya: "${o.id}")`,
         words: mixed, answer: o.en, exp: `<b>${o.en}.</b>` };
     } else if (t === 'compare') {
       const names = shuffle(['Tony', 'Joe', 'Pete', 'Sam', 'Ziggy', 'Benny']);
       if (Math.random() < 0.5) {
         const a = 160 + rand(30), b = a + (8 + rand(15)) * (Math.random() < 0.5 ? 1 : -1);
         const ans = b > a ? 'taller' : 'shorter';
-        q = { key: 'c' + a + b, kind: 'choice', q: `${names[0]} is <b>${a} cm</b>. ${names[1]} is <b>${b} cm</b>.<br>${names[1]} is ___ than ${names[0]}.`,
+        q = { key: 'c' + a + b, kind: 'choice', tag: 'DESCRIBING', q: `${names[0]} is <b>${a} cm</b>. ${names[1]} is <b>${b} cm</b>.<br>${names[1]} is ___ than ${names[0]}.`,
           qid: 'Bandingkan tinggi mereka.', options: shuffle(['taller', 'shorter', 'tallest', 'more tall']), answer: ans,
           exp: `${b} cm ${b > a ? '>' : '<'} ${a} cm, jadi ${names[1]} is <b>${ans}</b> than ${names[0]}.` };
       } else {
         const hs = shuffle([158, 171, 186]);
         const word = Math.random() < 0.5 ? 'tallest' : 'shortest';
         const idx = word === 'tallest' ? hs.indexOf(Math.max(...hs)) : hs.indexOf(Math.min(...hs));
-        q = { key: 'c3' + word + hs.join(), kind: 'choice',
+        q = { key: 'c3' + word + hs.join(), kind: 'choice', tag: 'DESCRIBING',
           q: `${names[0]}: <b>${hs[0]} cm</b> &middot; ${names[1]}: <b>${hs[1]} cm</b> &middot; ${names[2]}: <b>${hs[2]} cm</b><br>Who is the <b>${word}</b>?`,
           qid: word === 'tallest' ? 'Siapa yang paling tinggi?' : 'Siapa yang paling pendek?',
           options: shuffle(names.slice(0, 3).concat(['Nobody'])), answer: names[idx],
           exp: `<b>the ${word}</b> = paling ${word === 'tallest' ? 'tinggi' : 'pendek'} &rarr; ${names[idx]}.` };
       }
-    } else if (t === 'picture') {
+    } else if (t === 'picture') {   // read a short descriptive text, then find the picture
       const p = portraitPerson();
       const feats = shuffle(PIC_ATTRS.filter((a) => featureNoun(a, p[a])));
       if (feats.length < 2) continue;
@@ -363,11 +602,13 @@ function makeQuestion(level, used, onlyTypes) {
       const d1 = changedCopy(p, a1), d2 = changedCopy(p, a2);
       if (!d1 || !d2) continue;
       const people = shuffle([p, d1, d2]);
-      q = { key: 'p' + a1 + p[a1] + a2 + p[a2], kind: 'pics',
-        q: `Find the man with <b>${featureNoun(a1, p[a1])}</b> and <b>${featureNoun(a2, p[a2])}</b>.`,
-        qid: 'Temukan orang yang sesuai dengan deskripsi.',
+      const name = pick(PRISONER_NAMES);
+      const T = describePrisoner(p, name, true);
+      q = { key: 'p' + a1 + p[a1] + a2 + p[a2], kind: 'pics', tag: 'READ &amp; FIND', text: textHtml(T, false),
+        q: 'Read the descriptive text.', ask: `Which picture shows <b>${name}</b>?`,
+        qid: `Baca teks deskripsinya, lalu pilih gambar ${name}.`,
         people, answerIdx: people.indexOf(p), answer: `picture ${people.indexOf(p) + 1}`,
-        exp: `He has <b>${featureNoun(a1, p[a1])}</b> and <b>${featureNoun(a2, p[a2])}</b>.` };
+        exp: `${name} has <b>${featureNoun(a1, p[a1])}</b> and <b>${featureNoun(a2, p[a2])}</b>.` };
     } else if (t === 'diff') {
       const A = portraitPerson();
       const attr = pick(PIC_ATTRS);
@@ -383,16 +624,16 @@ function makeQuestion(level, used, onlyTypes) {
         if (wrong.length === 3) break;
       }
       if (wrong.length < 3) continue;
-      q = { key: 'd' + attr + B[attr], kind: 'choice', media: { faces: [A, B], labels: ['A', 'B'] },
-        q: 'Spot the difference! What is different about <b>Man B</b>?', qid: 'Cari perbedaannya! Apa yang berbeda pada pria B?',
+      q = { key: 'd' + attr + B[attr], kind: 'choice', tag: 'DESCRIBING', media: { faces: [A, B], labels: ['A', 'B'] },
+        q: 'Spot the difference! Which sentence describes <b>Man B</b> correctly?', qid: 'Cari perbedaannya! Kalimat mana yang menggambarkan pria B dengan benar?',
         options: shuffle([answer, ...wrong]), answer, exp: `<b>${answer}</b>` };
     } else if (t === 'odd') {
       const g = pick(ODD);
-      q = { key: 'x' + g.a, kind: 'choice', q: 'Which word is <b>different</b>? (odd one out)', qid: 'Kata mana yang tidak satu kelompok?',
+      q = { key: 'x' + g.a, kind: 'choice', tag: 'VOCABULARY', q: 'Which word is <b>different</b>? (odd one out)', qid: 'Kata mana yang tidak satu kelompok?',
         options: shuffle(g.o), answer: g.a, exp: g.exp };
     } else if (t === 'listen') {
       const g = pick(LISTEN);
-      q = { key: 'l' + g[0], kind: 'listen', say: g[0], q: '&#127911; <b>Listen</b> and choose what you hear.', qid: 'Dengarkan, lalu pilih kalimat yang kamu dengar.',
+      q = { key: 'l' + g[0], kind: 'listen', tag: 'LISTENING', say: g[0], q: '&#127911; <b>Listen</b> to the description and choose what you hear.', qid: 'Dengarkan deskripsinya, lalu pilih kalimat yang kamu dengar.',
         options: shuffle(g.slice()), answer: g[0], exp: `You heard: <b>${g[0]}</b>` };
     }
     if (q && !used.has(q.key)) { used.add(q.key); return q; }
@@ -862,28 +1103,28 @@ useMap('small');
                    and a power cut (fix the generator)                    */
 const LEVELS = [
   { tier: 'easy', day: 1, map: 'small', suspects: 4, clues: 3, extras: 1, evidence: 1, time: 120, notChance: 0,    relChance: 0,    liar: false,
-    quiz: ['vocab', 'grammar', 'picture', 'odd'] },
+    quiz: ['read', 'read', 'picture', 'picture', 'theory', 'grammar', 'vocab', 'odd'] },
   { tier: 'easy', day: 2, map: 'small', suspects: 6, clues: 4, extras: 2, evidence: 2, time: 130, notChance: 0.25, relChance: 0.35, liar: false,
-    quiz: ['vocab', 'grammar', 'order', 'picture', 'listen', 'odd'] },
+    quiz: ['read', 'read', 'read', 'picture', 'theory', 'grammar', 'order', 'vocab', 'listen', 'odd'] },
   { tier: 'easy', day: 3, map: 'small', suspects: 8, clues: 5, extras: 2, evidence: 2, time: 130, notChance: 0.35, relChance: 0.5,  liar: false,
-    quiz: ['vocab', 'grammar', 'order', 'compare', 'picture', 'diff', 'listen', 'odd'] },
+    quiz: ['read', 'read', 'read', 'picture', 'theory', 'theory', 'grammar', 'order', 'diff', 'vocab', 'listen'] },
   { tier: 'easy', day: 4, map: 'small', suspects: 8, clues: 5, extras: 1, evidence: 2, time: 150, notChance: 0.3,  relChance: 0.4,  liar: true,
-    quiz: ['grammar', 'order', 'compare', 'picture', 'diff', 'listen'] },
+    quiz: ['read', 'read', 'read', 'picture', 'theory', 'theory', 'grammar', 'order', 'diff', 'compare', 'listen'] },
 
   { tier: 'medium', day: 1, map: 'big', suspects: 8, clues: 5, extras: 3, evidence: 3, time: 210, notChance: 0.3,  relChance: 0.4,  liar: false,
-    keypad: 1, blackout: 1, quiz: ['vocab', 'grammar', 'order', 'compare', 'picture', 'diff', 'listen', 'odd'] },
+    keypad: 1, blackout: 1, quiz: ['read', 'read', 'read', 'picture', 'theory', 'theory', 'grammar', 'order', 'diff', 'vocab', 'compare', 'listen'] },
   { tier: 'medium', day: 2, map: 'big', suspects: 10, clues: 6, extras: 2, evidence: 3, time: 220, notChance: 0.35, relChance: 0.45, liar: true,
-    keypad: 2, blackout: 2, quiz: ['grammar', 'order', 'compare', 'picture', 'diff', 'listen', 'odd'] },
+    keypad: 2, blackout: 2, quiz: ['read', 'read', 'read', 'read', 'picture', 'theory', 'theory', 'grammar', 'order', 'diff', 'compare', 'listen'] },
   { tier: 'medium', day: 3, map: 'big', suspects: 12, clues: 6, extras: 3, evidence: 3, time: 220, notChance: 0.4,  relChance: 0.5,  liar: true,
-    keypad: 3, blackout: 3, quiz: ['grammar', 'order', 'compare', 'picture', 'diff', 'listen'] },
+    keypad: 3, blackout: 3, quiz: ['read', 'read', 'read', 'read', 'picture', 'theory', 'theory', 'grammar', 'grammar', 'order', 'diff', 'listen'] },
 
   // HARD: huge prison, two locked doors, two power cuts, prisoners walk around
   { tier: 'hard', day: 1, map: 'huge', suspects: 10, clues: 6, extras: 3, evidence: 2, hidden: 2, runners: 1, time: 300, notChance: 0.4,  relChance: 0.5,  liar: true,
-    keypad: [4, 2], blackout: [4, 4], cuts: [2, 5], wander: 0.4, quiz: ['grammar', 'order', 'compare', 'picture', 'diff', 'listen', 'odd'] },
+    keypad: [4, 2], blackout: [4, 4], cuts: [2, 5], wander: 0.4, quiz: ['read', 'read', 'read', 'read', 'picture', 'theory', 'theory', 'grammar', 'grammar', 'order', 'diff', 'compare', 'listen'] },
   { tier: 'hard', day: 2, map: 'huge', suspects: 12, clues: 7, extras: 3, evidence: 2, hidden: 3, runners: 2, time: 300, notChance: 0.4,  relChance: 0.55, liar: true,
-    keypad: [4, 3], blackout: [4, 5], cuts: [2, 5], wander: 0.5, quiz: ['grammar', 'order', 'compare', 'picture', 'diff', 'listen'] },
+    keypad: [4, 3], blackout: [4, 5], cuts: [2, 5], wander: 0.5, quiz: ['read', 'read', 'read', 'read', 'read', 'picture', 'theory', 'theory', 'grammar', 'grammar', 'order', 'diff', 'listen'] },
   { tier: 'hard', day: 3, map: 'huge', suspects: 14, clues: 7, extras: 3, evidence: 2, hidden: 3, runners: 2, time: 300, notChance: 0.45, relChance: 0.6,  liar: true,
-    keypad: [4, 3], blackout: [5, 5], cuts: [2, 5], wander: 0.65, quiz: ['grammar', 'order', 'compare', 'diff', 'listen'] },
+    keypad: [4, 3], blackout: [5, 5], cuts: [2, 5], wander: 0.65, quiz: ['read', 'read', 'read', 'read', 'read', 'theory', 'theory', 'grammar', 'grammar', 'order', 'diff', 'compare', 'listen'] },
 ];
 const TIERS = {
   easy: { en: 'EASY', id: 'Mudah', sub: 'Small prison', subId: 'Penjara kecil' },

@@ -784,7 +784,7 @@ function startQuiz() {
   d.quiz = { q, answered: false, correct: false, picked: [] };
   d.typing = false;
   $('dialogue').classList.add('quizzing');
-  $('dlg-text').innerHTML = '<span class="q-tag">ENGLISH CHALLENGE</span> ' + q.q;
+  $('dlg-text').innerHTML = `<span class="q-tag">${q.tag || 'ENGLISH CHALLENGE'}</span> ` + q.q;
   $('dlg-trans').innerHTML = G.translate ? q.qid : '';
   renderQuiz();
 }
@@ -793,6 +793,18 @@ function renderQuiz() {
   const el = $('quiz');
   el.classList.remove('hidden');
   el.innerHTML = '';
+  if (q.text) {   // a short descriptive text to read, then the question
+    const box = document.createElement('div');
+    box.className = 'q-text';
+    box.innerHTML = q.text;
+    el.appendChild(box);
+  }
+  if (q.ask) {
+    const ask = document.createElement('div');
+    ask.className = 'q-ask';
+    ask.innerHTML = q.ask;
+    el.appendChild(ask);
+  }
   if (q.kind === 'choice' || q.kind === 'listen') {
     if (q.media && q.media.faces) {          // spot the difference: two photos
       const m = document.createElement('div');
@@ -981,7 +993,7 @@ function openEvidence(ev) {
   if (ev.type === 'letter') { EV.key = letterKey(s); EV.fill = shuffle(LETTER_FILL).slice(0, 2); }
   else if (ev.type === 'laundry') { EV.key = laundryKey(s); EV.fill = shuffle(LAUNDRY_FILL).slice(0, 3); }
   else if (ev.type === 'scrap') { EV.key = scrapKey(ev.phrase); }
-  else if (ev.type === 'cctv') { EV.key = cctvKey(s); EV.q = makeQuestion(G.level, G.usedQ, ['vocab', 'grammar', 'odd']); }
+  else if (ev.type === 'cctv') { EV.key = cctvKey(s); EV.q = makeQuestion(G.level, G.usedQ, ['vocab', 'grammar', 'theory', 'odd']); }
   else {
     EV.key = archiveKey(s, HEIGHT_CM[G.cs.culprit.height]);
     const w = EV.key.word.split('');
